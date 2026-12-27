@@ -333,7 +333,7 @@ fun SettingsScreen(
                         2 -> TouchSettings(s, setS, gameRunning)
                         3 -> PadSettings(s, setS, { onSave(s); onOpenKeyMapper() }, { onSave(s); onOpenMappingInfo() })
                         4 -> AudioSettings(s, setS, onEnableMicrophone)
-                        5 -> SystemSettings(s, setS)
+                        5 -> SystemSettings(s, setS, perGame)
                         6 -> SaveSettings(s, setS)
                         7 -> AdvancedSettings(s, setS, !perGame, { uiContext.startActivity(android.content.Intent(uiContext, MultiplayerActivity::class.java)) }, { onSave(s); onOpenSystemTools() })
                         8 -> RaCategory()
@@ -565,7 +565,7 @@ fun SettingsScreen(
         options.micLevel, s.micLevel) { set(s.copy(micLevel = it)) }
 }
 
-@Composable private fun SystemSettings(s: DsSettings, set: (DsSettings) -> Unit) {
+@Composable private fun SystemSettings(s: DsSettings, set: (DsSettings) -> Unit, perGame: Boolean) {
     val uiContext = androidx.compose.ui.platform.LocalContext.current
     val options = androidx.compose.runtime.remember(uiContext, androidx.compose.ui.platform.LocalConfiguration.current) { SettingsOptions(uiContext) }
     Group(uiContext.getString(R.string.settings_ds_firmware))
@@ -588,6 +588,9 @@ fun SettingsScreen(
     if (s.customClockEnable)
         DateTimeRow(uiContext.getString(R.string.settings_custom_date_time), uiContext.getString(R.string.settings_the_fixed_date_and_time_the_ds_clock_will_use),
             s.customClock, true) { set(s.copy(customClock = it)) }
+    if (perGame)
+        SwitchRow(uiContext.getString(R.string.settings_use_8_mb_of_ram), uiContext.getString(R.string.settings_for_ds_mods_that_require_it_takes_effect_when),
+            s.debugRam) { set(s.copy(debugRam = it)) }
 }
 
 @Composable private fun SaveSettings(s: DsSettings, set: (DsSettings) -> Unit) {

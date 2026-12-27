@@ -514,6 +514,7 @@
     <string name="settings_firmware_birthday_some_games_use_it_month_and">"Firmware birthday (some games use it). Month and day."</string>
     <string name="settings_firmware_language_some_games_read_it">"Firmware language (some games read it)."</string>
     <string name="settings_firmware_nickname_language_color_rtc">"Firmware: nickname, language, color, RTC"</string>
+    <string name="settings_for_ds_mods_that_require_it_takes_effect_when">"For DS mods that require it. Takes effect when the game restarts."</string>
     <string name="settings_forces_the_game_s_main_screen_to_always_be">"Overrides screen switching requested by the game. May cause flickering or overlapping images. Leave off for normal playback."</string>
     <string name="settings_fps_mode">"FPS mode"</string>
     <string name="settings_fps_with_transparent_background">"FPS with transparent background"</string>
@@ -730,6 +731,7 @@
     <string name="settings_unofficial_achievements">"Unofficial achievements"</string>
     <string name="settings_unzip_zip_to_file">"Unzip ZIP to file"</string>
     <string name="settings_unzips_to_a_temporary_file_instead_of_to_ram">"Unzips to a temporary file instead of to RAM."</string>
+    <string name="settings_use_8_mb_of_ram">"Use 8 MB of RAM"</string>
     <string name="settings_use_device_microphone">"Use device microphone"</string>
     <string name="settings_use_system_time_rtc">"Use system time (RTC)"</string>
     <string name="settings_uses_16_bit_color_in_3d_less_memory_slightly">"Uses 16-bit color in 3D: less memory, slightly less accurate."</string>

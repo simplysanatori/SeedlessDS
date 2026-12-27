@@ -28,6 +28,7 @@ data class DsSettings(
     val bdayMonth: Int = 6,
     val bdayDay: Int = 6,
     val slot2Type: Int = 1,
+    val debugRam: Boolean = false,
     val rtcSystemTime: Boolean = false,
     val showFps: Boolean = false,
     val showScale: Boolean = false,
@@ -155,6 +156,7 @@ data class DsSettings(
         if (preloadRoms)         v = v or 0x1000000000000L
         if (blend)               v = v or 0x2000000000000L
         if (rawSavFormat)        v = v or 0x4000000000000L
+        if (debugRam)            v = v or (1L shl 52)
         return v
     }
 
@@ -272,6 +274,7 @@ object SettingsRepo {
             bdayMonth = p.getInt("_FirmwareBdayMonth", d.bdayMonth),
             bdayDay = p.getInt("_FirmwareBdayDay", d.bdayDay),
             slot2Type = p.getInt("_Slot2Type", d.slot2Type),
+            debugRam = p.getBoolean("_DebugRam", d.debugRam),
             rtcSystemTime = p.getBoolean("_RtcSystemTime", d.rtcSystemTime),
             showFps = p.getBoolean("_ShowFPS", d.showFps),
             autosaveMode = p.getInt("_AutosaveMode", d.autosaveMode),
@@ -393,6 +396,7 @@ object SettingsRepo {
             putInt("_FirmwareBdayMonth", s.bdayMonth)
             putInt("_FirmwareBdayDay", s.bdayDay)
             putInt("_Slot2Type", s.slot2Type)
+            putBoolean("_DebugRam", s.debugRam)
             putBoolean("_RtcSystemTime", s.rtcSystemTime)
             putBoolean("_ShowFPS", s.showFps)
             putInt("_AutosaveMode", s.autosaveMode)
@@ -516,6 +520,7 @@ object SettingsRepo {
         di("_FirmwareBdayMonth", s.bdayMonth, b.bdayMonth)
         di("_FirmwareBdayDay", s.bdayDay, b.bdayDay)
         di("_Slot2Type", s.slot2Type, b.slot2Type)
+        db("_DebugRam", s.debugRam, b.debugRam)
         db("_RtcSystemTime", s.rtcSystemTime, b.rtcSystemTime)
         db("_ShowFPS", s.showFps, b.showFps)
         di("_AutosaveMode", s.autosaveMode, b.autosaveMode)
